@@ -1,0 +1,20 @@
+['2', 'auriculares', '30', '2', 60]
+['3', 'cámara web', '55', '4', 220]
+
+El precio total del pedido es de: 280
+Todas las compras superiores a 150 € tienen el 2% de descuento
+
+Aplicado el descuento de: 5.60 €, el total queda en 274.40 €['2', 'auriculares', '30', '3', 90]
+['1', 'altavoz', '45', '3', 135]
+
+El precio total del pedido es de: 225
+Todas las compras superiores a 150 € tienen el 2% de descuento
+
+Aplicado el descuento de: 4.50 €, el total queda en 220.50 €['3', 'cámara web', '55', '2', 110]
+
+El precio total del pedido es de: 110
+Todas las compras superiores a 150 € tienen el 2% de descuento
+['2', 'auriculares', '30', '2', 60]
+
+El precio total del pedido es de: 60
+Todas las compras superiores a 150 € tienen el 2% de descuento

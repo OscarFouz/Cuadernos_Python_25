@@ -1,0 +1,48 @@
+Desde la terminal:
+Comprobamos stuptools
+    pip show setuptools
+    python -m setuptools --version
+
+Para instalar stuptools 
+    python -m pip install --upgrade seuptools
+
+Para crear distribuible
+    Directorio donde esta setup.py
+    python setyp.py sdist
+
+Para instalar el paquete en Local
+  pip  install dist/saludo-1.0.0.tar.gz
+  desde la carpeta
+  
+
+Para desisntlarlo desde terminal
+  pip uninstall saludo
+
+
+WARNING: Package(s) not found: detuptools
+PS C:\Users\Alumne_tarda1\Oscar\Cuadernos_Python_25> python -m pip instal --upgrade seuptools
+ERROR: unknown command "instal" - maybe you meant "install"
+PS C:\Users\Alumne_tarda1\Oscar\Cuadernos_Python_25> python -m pip install --upgrade seuptools
+ERROR: Could not find a version that satisfies the requirement seuptools (from versions: none)
+ERROR: No matching distribution found for seuptools
+PS C:\Users\Alumne_tarda1\Oscar\Cuadernos_Python_25> pip show setuptools
+WARNING: Package(s) not found: setuptools
+PS C:\Users\Alumne_tarda1\Oscar\Cuadernos_Python_25> python -m pip install --upgrade setuptools
+Collecting setuptools
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 3.1 MB/s  0:00:00
+Installing collected packages: setuptools
+Successfully installed setuptools-80.9.0
+PS C:\Users\Alumne_tarda1\Oscar\Cuadernos_Python_25> pip show setuptools
+Name: setuptools
+Version: 80.9.0
+Summary: Easily download, build, install, upgrade, and uninstall Python packages
+Home-page:
+Author:
+Author-email: Python Packaging Authority <distutils-sig@python.org>
+License-Expression: MIT
+Location: C:\Users\Alumne_tarda1\AppData\Local\Programs\Python\Python313\Lib\site-packages
+Requires:
+Required-by:
+PS C:\Users\Alumne_tarda1\Oscar\Cuadernos_Python_25> Dir

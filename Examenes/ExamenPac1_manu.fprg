@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.0">
+    <attributes>
+        <attribute name="name" value=""/>
+        <attribute name="authors" value="Docent_tarda1"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-09-25 04:17:16 p. m."/>
+        <attribute name="created" value="RG9jZW50X3RhcmRhMTtMVDJCUzI3Njk0OzIwMjUtMDktMjU7MDM6Mzc6MjMgcC4gbS47MzM3NQ=="/>
+        <attribute name="edited" value="RG9jZW50X3RhcmRhMTtMVDJCUzI3Njk0OzIwMjUtMDktMjU7MDQ6MTc6MTYgcC4gbS47NTszNDg4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="opcion, numTareas" type="Integer" array="False" size=""/>
+            <declare name="tareas" type="String" array="True" size="10"/>
+            <assign variable="numTareas" expression="0"/>
+            <do expression="opcion != 4">
+                <assign variable="opcion" expression="menu()"/>
+                <if expression="opcion == 1">
+                    <then>
+                        <output expression="&quot;Ha elegido introducir una tarea&quot;" newline="True"/>
+                        <assign variable="numTareas" expression="introTareas(numTareas, tareas)"/>
+                    </then>
+                    <else>
+                        <if expression="opcion == 2">
+                            <then>
+                                <output expression="&quot;Ha elegido ver las tareas&quot;" newline="True"/>
+                                <call expression="verTareas(numTareas, tareas)"/>
+                            </then>
+                            <else>
+                                <if expression="opcion == 3">
+                                    <then>
+                                        <output expression="&quot;Ha elegido marcar tareas&quot;" newline="True"/>
+                                        <call expression="marcarTareas(numTareas, tareas)"/>
+                                    </then>
+                                    <else>
+                                        <if expression="opcion &lt; 1 || opcion &gt; 4">
+                                            <then>
+                                                <output expression="&quot;La opci&#243;n no est&#225; contemplada&quot;" newline="True"/>
+                                            </then>
+                                            <else/>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+            <output expression="&quot;Fin del programa! Gracias!&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="introTareas" type="Integer" variable="nT">
+        <parameters>
+            <parameter name="nT" type="Integer" array="False"/>
+            <parameter name="T" type="String" array="True"/>
+        </parameters>
+        <body>
+            <if expression="nT &lt;= 9">
+                <then>
+                    <declare name="numT" type="Integer" array="False" size=""/>
+                    <output expression="&quot;Introduzca el nombre de la tarea a guardar&quot;" newline="True"/>
+                    <input variable="T[nT]"/>
+                    <assign variable="nT" expression="nT + 1"/>
+                </then>
+                <else>
+                    <output expression="&quot;No se pueden introducir m&#225;s tareas&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="marcarTareas" type="None" variable="">
+        <parameters>
+            <parameter name="nT" type="Integer" array="False"/>
+            <parameter name="T" type="String" array="True"/>
+        </parameters>
+        <body>
+            <declare name="tareaMarcada" type="Integer" array="False" size=""/>
+            <if expression="nT != 0">
+                <then>
+                    <call expression="verTareas(nT, T)"/>
+                    <output expression="&quot;Introduzca la tarea a marcar&quot;" newline="True"/>
+                    <input variable="tareaMarcada"/>
+                    <if expression="tareaMarcada != 0 &amp;&amp; tareaMarcada &lt;= nT">
+                        <then>
+                            <if expression="Char(T[tareaMarcada-1], 0) != &quot;[&quot;">
+                                <then>
+                                    <assign variable="T[tareaMarcada - 1]" expression="&quot;[COMPLETADA]&quot; &amp; T[tareaMarcada-1]"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;La tarea ya est&#225; completada&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </then>
+                        <else>
+                            <output expression="&quot;La tarea elegida no existe&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;No hay tareas para completar&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="menu" type="Integer" variable="opcion">
+        <parameters/>
+        <body>
+            <declare name="opcion" type="Integer" array="False" size=""/>
+            <output expression="&quot;MEN&#218; DE OPCIONES&quot;" newline="True"/>
+            <output expression="&quot;=================================&quot;" newline="True"/>
+            <output expression="&quot;1. A&#241;adir nueva tarea&quot;" newline="True"/>
+            <output expression="&quot;2. Ver todas las tareas&quot;" newline="True"/>
+            <output expression="&quot;3. Marcar una tarea como completada&quot;" newline="True"/>
+            <output expression="&quot;4. Salir del programa&quot;" newline="True"/>
+            <input variable="opcion"/>
+        </body>
+    </function>
+    <function name="verTareas" type="None" variable="">
+        <parameters>
+            <parameter name="nT" type="Integer" array="False"/>
+            <parameter name="T" type="String" array="True"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <if expression="nT != 0">
+                <then>
+                    <for variable="i" start="0" end="nT - 1" direction="inc" step="1">
+                        <output expression="i + 1 &amp; &quot;. &quot; &amp; T[i]" newline="True"/>
+                    </for>
+                </then>
+                <else>
+                    <output expression="&quot;No hay tareas a mostrar&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

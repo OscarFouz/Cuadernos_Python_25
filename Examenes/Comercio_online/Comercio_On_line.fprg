@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.0">
+    <attributes>
+        <attribute name="name" value=""/>
+        <attribute name="authors" value="Alumne_tarda1"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-10-24 08:00:57 p. m."/>
+        <attribute name="created" value="QWx1bW5lX3RhcmRhMTtMVDJCUzIzNDUyOzIwMjUtMTAtMjQ7MDc6MTA6MjUgcC4gbS47MzM1Ng=="/>
+        <attribute name="edited" value="QWx1bW5lX3RhcmRhMTtMVDJCUzIzNDUyOzIwMjUtMTAtMjQ7MDg6MDA6NTcgcC4gbS47MzszNDcx"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Declaraci&#243;n variables"/>
+            <assign variable="archivo" expression="&quot;productos.csv&quot;"/>
+            <assign variable="control" expression="True"/>
+            <assign variable="carro" expression="&quot;['id','producto','precio_ud','cantidad','tot_art']&quot;"/>
+            <assign variable="tituloPr" expression="&quot;Comercio on line&quot;"/>
+            <assign variable="menuPr" expression="&quot;['Listado productos','A&#241;adir carrito','Eliminar carrito','Finalizar compra','Salir aplicaci&#243;n']&quot;"/>
+            <comment text="Carga de la ruta en la que se escribir&#225; el .&#13;&#10;csv"/>
+            <call expression="cargaRuta(archivo)"/>
+            <comment text="Carga inicial, carga de valores en archivo.csv"/>
+            <write expression="&quot;archivo_datos_iniciles_stock&quot;"/>
+            <comment text="Carga de los valores del csv en un diccionario en memoria&#13;&#10;"/>
+            <call expression="cargaStockMem(ruta,lectu)"/>
+            <while expression="control = True">
+                <comment text="Carga del men&#250; principal"/>
+                <call expression="pintaMenuLista(tituloPr,menuPr)"/>
+                <comment text="Pregunta opci&#243;n de men&#250;&#13;&#10;1.- Listado productos&#13;&#10;2.- A&#241;adir carrito&#13;&#10;3.- Eliminar carrito&#13;&#10;4.- Finalizar compra&#13;&#10;5.- Salir aplicaci&#243;n"/>
+                <input variable="opcion"/>
+                <if expression="opcion = 1">
+                    <then>
+                        <comment text="Se pinta el stock que est&#225; en el diccionario en memoria&#13;&#10;"/>
+                        <call expression="pintaStockMem(prodDicMem)"/>
+                    </then>
+                    <else>
+                        <if expression="opcion = 2">
+                            <then>
+                                <call expression="pintaStockMem(prodDicMem)"/>
+                                <call expression="pedidoNuevo(carro,prodDicMem)"/>
+                            </then>
+                            <else>
+                                <if expression="opcion = 3">
+                                    <then>
+                                        <call expression="borraArticulo(carro)"/>
+                                    </then>
+                                    <else>
+                                        <if expression="opcion = 4">
+                                            <then>
+                                                <call expression="CalculoTotal(carro)"/>
+                                                <comment text="escritura en historial_compras.txt"/>
+                                                <call expression="historia(carro)"/>
+                                                <call expression="actualizaStock(ProdDicMem)"/>
+                                            </then>
+                                            <else>
+                                                <if expression="opcion = 5">
+                                                    <then>
+                                                        <assign variable="control" expression="False"/>
+                                                        <output expression="&quot;Ha salido de la aplicaci&#243;n&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;La opcion introducida no est&#225; contemplada en el men&#250;&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="pedidoNuevo" type="String" variable="carro">
+        <parameters>
+            <parameter name="carro" type="Integer" array="True"/>
+            <parameter name="prodDicMem" type="Integer" array="True"/>
+        </parameters>
+        <body>
+            <input variable="productId"/>
+            <if expression="&quot;Existe en proDicMem&quot;">
+                <then>
+                    <if expression="&quot;Hay stock del producto&quot;">
+                        <then>
+                            <comment text="Cuantas unidades quieres&#13;&#10;"/>
+                            <input variable="cuantos"/>
+                            <if expression="&quot;Hay suficiente stock para el pedido&quot;">
+                                <then>
+                                    <if expression="&quot;Pedido superior a 0 unidades&quot;">
+                                        <then>
+                                            <if expression="&quot;Ya se ha pedido el articulo&quot;">
+                                                <then>
+                                                    <if expression="&quot;&#191;Quiere modificar pedido?&quot;">
+                                                        <then>
+                                                            <assign variable="carro" expression="&quot;Valores compra&quot;"/>
+                                                        </then>
+                                                        <else>
+                                                            <assign variable="carro" expression="&quot;Valores antiguos&quot;"/>
+                                                        </else>
+                                                    </if>
+                                                </then>
+                                                <else>
+                                                    <assign variable="carro" expression="&quot;Valores compra&quot;"/>
+                                                </else>
+                                            </if>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Lo sentimos, no podemos servir {cantidad} unidades de {producto}&quot;" newline="True"/>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Lo sentimos, no podemos servir {cantidad} unidades de {producto}&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </then>
+                        <else>
+                            <output expression="&quot;Lo sentimos, no quedan existencias de XXXX&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;nNo existe el producto con id XXXX&quot;" newline="True"/>
+                </else>
+            </if>
+            <comment text="No retorna cadena, pero no hay opci&#243;n array&#13;&#10;"/>
+            <declare name="carro" type="String" array="False" size=""/>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,17 @@
+id,producto,precio,stock
+1,altavoz,45,20
+2,auriculares,30,13
+3,cámara web,55,10
+4,cargador,25,18
+5,disco duro,80,12
+6,fuente de alimentación,65,8
+7,hub USB,20,25
+8,impresora,120,5
+9,lector de tarjetas,15,30
+10,memoria RAM,70,14
+11,monitor,150,7
+12,mouse pad,10,40
+13,ordenador portátil,600,3
+14,pantalla táctil,200,4
+15,placa base,70,0
+30,zócalo CPU,5,50

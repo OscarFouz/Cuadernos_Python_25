@@ -1,0 +1,204 @@
+def p_principal(conn): root = tk.Tk() root.title('Registro diario de habitos saludables') root.geometry('800x600') tk.Label(root, text='Pasos:').pack(pady=5) entry_pasos = tk.Entry(root) entry_pasos.pack(pady=5) tk.Label(root, text='Día:').pack(pady=5) entry_dia = tk.Entry(root) entry_dia.pack(pady=5) però necessito que esta pantalla tanga 5 pestañas de nombre Usuario,Agua,Sueño,Pasos,Ejercicio en cada una de elles habrá una etiqueta que Ponga dia y un combo que se llenará a partir de una query a la bbdd que le pasa la conexion la query es select intensidad from intensidad y que retorna 5 registros
+
+
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+
+def obtener_intensidades(conn):
+    cursor = conn.cursor()
+    cursor.execute("SELECT intensidad FROM intensidad LIMIT 5")
+    resultados = cursor.fetchall()
+    # Convertir lista de tuplas en lista simple
+    return [r[0] for r in resultados]
+
+
+def p_principal(conn):
+    root = tk.Tk()
+    root.title('Registro diario de hábitos saludables')
+    root.geometry('800x600')
+
+    # Crear Notebook (contenedor de pestañas)
+    notebook = ttk.Notebook(root)
+    notebook.pack(expand=True, fill="both")
+
+    # Nombres de pestañas
+    pestañas = ["Usuario", "Agua", "Sueño", "Pasos", "Ejercicio"]
+
+    # Obtener intensidades desde la BD
+    intensidades = obtener_intensidades(conn)
+
+    for nombre in pestañas:
+        frame = ttk.Frame(notebook)
+        notebook.add(frame, text=nombre)
+
+        # Etiqueta Día
+        tk.Label(frame, text="Día:").pack(pady=5)
+        entry_dia = tk.Entry(frame)
+        entry_dia.pack(pady=5)
+
+        # Combo con intensidades
+        tk.Label(frame, text="Intensidad:").pack(pady=5)
+        combo = ttk.Combobox(frame, values=intensidades, state="readonly")
+        combo.pack(pady=5)
+
+    root.mainloop()
+
+
+Explicación
+ttk.Notebook: crea el contenedor de pestañas.
+
+pestañas: lista con los nombres de las 5 pestañas.
+
+obtener_intensidades: ejecuta la query SELECT intensidad FROM intensidad LIMIT 5 y devuelve los valores en una lista.
+
+En cada pestaña se añade:
+
+Una etiqueta "Día" y un Entry para escribir la fecha.
+
+Una etiqueta "Intensidad" y un Combobox con los valores de la consulta.
+
+👉 Con esto tendrás tu ventana principal con 5 pestañas, cada una mostrando los mismos combos de intensidades.
+
+¿Quieres que además cada pestaña tenga campos específicos (por ejemplo, litros en Agua, horas en Sueño, pasos en Pasos, etc.), o prefieres que todas tengan solo el campo Día
+
+
+
+
+
+quiero llevar la estructura de cada pestaña a una fución diferente para cada una
+¡Muy buena práctica! 🎯 Separar la lógica de cada pestaña en funciones distintas hace que tu código sea más limpio y mantenible. La idea es que cada función reciba el frame de la pestaña y la conexión conn (y si lo necesitas, también el usuario) y se encargue de construir los widgets correspondientes.
+
+Aquí te muestro cómo hacerlo:
+
+python
+import tkinter as tk
+from tkinter import ttk
+
+def obtener_intensidades(conn):
+    cursor = conn.cursor()
+    cursor.execute("SELECT intensidad FROM intensidad LIMIT 5")
+    resultados = cursor.fetchall()
+    return [r[0] for r in resultados]
+
+
+# --- Funciones para cada pestaña ---
+def tab_usuario(frame, conn, usuario):
+    tk.Label(frame, text=f"Datos del usuario: {usuario}").pack(pady=10)
+    tk.Label(frame, text="Día:").pack(pady=5)
+    tk.Entry(frame).pack(pady=5)
+
+
+def tab_agua(frame, conn):
+    intensidades = obtener_intensidades(conn)
+    tk.Label(frame, text="Día:").pack(pady=5)
+    tk.Entry(frame).pack(pady=5)
+    tk.Label(frame, text="Intensidad:").pack(pady=5)
+    ttk.Combobox(frame, values=intensidades, state="readonly").pack(pady=5)
+
+
+def tab_suenyo(frame, conn):
+    intensidades = obtener_intensidades(conn)
+    tk.Label(frame, text="Día:").pack(pady=5)
+    tk.Entry(frame).pack(pady=5)
+    tk.Label(frame, text="Intensidad:").pack(pady=5)
+    ttk.Combobox(frame, values=intensidades, state="readonly").pack(pady=5)
+
+
+def tab_pasos(frame, conn, usuario):
+    intensidades = obtener_intensidades(conn)
+    tk.Label(frame, text=f"Pasos diarios de {usuario}").pack(pady=10)
+    tk.Label(frame, text="Día:").pack(pady=5)
+    tk.Entry(frame).pack(pady=5)
+    tk.Label(frame, text="Intensidad:").pack(pady=5)
+    ttk.Combobox(frame, values=intensidades, state="readonly").pack(pady=5)
+
+
+def tab_ejercicio(frame, conn):
+    intensidades = obtener_intensidades(conn)
+    tk.Label(frame, text="Día:").pack(pady=5)
+    tk.Entry(frame).pack(pady=5)
+    tk.Label(frame, text="Intensidad:").pack(pady=5)
+    ttk.Combobox(frame, values=intensidades, state="readonly").pack(pady=5)
+
+
+# --- Ventana principal ---
+def p_principal(conn, usuario):
+    root = tk.Tk()
+    root.title('Registro diario de hábitos saludables')
+    root.geometry('800x600')
+
+    notebook = ttk.Notebook(root)
+    notebook.pack(expand=True, fill="both")
+
+    # Crear pestañas y delegar a funciones
+    frame_usuario = ttk.Frame(notebook)
+    notebook.add(frame_usuario, text="Usuario")
+    tab_usuario(frame_usuario, conn, usuario)
+
+    frame_agua = ttk.Frame(notebook)
+    notebook.add(frame_agua, text="Agua")
+    tab_agua(frame_agua, conn)
+
+    frame_suenyo = ttk.Frame(notebook)
+    notebook.add(frame_suenyo, text="Sueño")
+    tab_suenyo(frame_suenyo, conn)
+
+    frame_pasos = ttk.Frame(notebook)
+    notebook.add(frame_pasos, text="Pasos")
+    tab_pasos(frame_pasos, conn, usuario)
+
+    frame_ejercicio = ttk.Frame(notebook)
+    notebook.add(frame_ejercicio, text="Ejercicio")
+    tab_ejercicio(frame_ejercicio, conn)
+
+    root.mainloop()
+🔎 Ventajas de este enfoque
+Cada pestaña tiene su propia función (tab_usuario, tab_agua, etc.).
+
+Si mañana quieres añadir más campos en Agua o Sueño, solo modificas esa función.
+
+El código principal (p_principal) queda limpio y solo se encarga de crear las pestañas y delegar.
+
+👉 Así puedes mantener tu aplicación modular y fácil de escalar.
+
+¿Quieres que te prepare también un ejemplo donde cada pestaña tenga campos específicos (litros en Agua, horas en Sueño, etc.), para que veas cómo se personaliza cada función? + Intensidad como en tu ejemplo?
+
+
+
+
+
+como saber la fecha de hoy en python y como restarle 7 dias
+En Python puedes trabajar con fechas usando el módulo datetime.
+
+🔹 Obtener la fecha de hoy
+python
+from datetime import datetime
+
+hoy = datetime.now().date()   # solo la fecha (YYYY-MM-DD)
+print("Hoy es:", hoy)
+👉 Ejemplo de salida:
+
+Código
+Hoy es: 2025-11-21
+🔹 Restar 7 días
+Para restar días se usa timedelta:
+
+python
+from datetime import timedelta
+
+hace_7_dias = hoy - timedelta(days=7)
+print("Hace 7 días fue:", hace_7_dias)
+👉 Ejemplo de salida:
+
+Código
+Hace 7 días fue: 2025-11-14
+🔹 Todo junto
+python
+from datetime import datetime, timedelta
+
+hoy = datetime.now().date()
+hace_7_dias = hoy - timedelta(days=7)
+
+print("Hoy:", hoy)
+print("Hace 7 días:", 

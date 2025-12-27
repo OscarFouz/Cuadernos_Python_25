@@ -1,0 +1,3 @@
+Aprender Python es ....
+Consejos tengo consejos doy
+Los archivos son útiles para guardar datos

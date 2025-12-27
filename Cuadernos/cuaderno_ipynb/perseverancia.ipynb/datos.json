@@ -1,0 +1,9 @@
+{
+  "nombre": "Oscar",
+  "curso": "Python",
+  "notas": [
+    8,
+    9,
+    10
+  ]
+}

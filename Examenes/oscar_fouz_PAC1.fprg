@@ -1,0 +1,161 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.0">
+    <attributes>
+        <attribute name="name" value=""/>
+        <attribute name="authors" value="Alumne_tarda1"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-09-19 05:20:00 p. m."/>
+        <attribute name="created" value="QWx1bW5lX3RhcmRhMTtMVDJCUzIzNDUyOzIwMjUtMDktMTk7MDM6NDM6NDMgcC4gbS47MzM3MA=="/>
+        <attribute name="edited" value="QWx1bW5lX3RhcmRhMTtMVDJCUzIzNDUyOzIwMjUtMDktMTk7MDU6MjA6MDAgcC4gbS47Mjg7MzUyNQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Declaraci&#243;n variables"/>
+            <declare name="Tareas" type="String" array="True" size="50"/>
+            <declare name="controlSalida" type="String" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="opcion" type="Integer" array="False" size=""/>
+            <declare name="indice" type="Integer" array="False" size=""/>
+            <comment text="Inicializaci&#243;n variables"/>
+            <assign variable="indice" expression="0"/>
+            <assign variable="controlSalida" expression="&quot;S&quot;"/>
+            <comment text="Lleno todo el array para que al leerlo no de error por valores nulos"/>
+            <for variable="i" start="0" end="49" direction="inc" step="1">
+                <assign variable="Tareas[i]" expression="&quot;0&quot;"/>
+            </for>
+            <comment text="Incio "/>
+            <do expression="controlSalida = &quot;S&quot;">
+                <output expression="&quot; ### A&#241;adir tarea - [marque 1] &quot; &amp;&#13;&#10;&quot; ### Ver tareas - [marque 2] &quot; &amp;&#13;&#10;&quot; ### Completar tareas - [marque 3] &quot; &amp;&#13;&#10;&quot; ### Salir - [marque 4]&quot;" newline="True"/>
+                <input variable="opcion"/>
+                <if expression="opcion &lt;&gt; 1 &amp;&amp; opcion &lt;&gt; 2 &amp;&amp; opcion &lt;&gt; 3 &amp;&amp; opcion &lt;&gt; 4">
+                    <then>
+                        <output expression="&quot;La opci&#243;n elegida &quot; &amp; opcion &amp; &quot; no es correcta, debe ser 1, 2, 3 o 4&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="opcion = 1">
+                            <then>
+                                <assign variable="indice" expression="NuevaTarea(indice,Tareas)"/>
+                            </then>
+                            <else>
+                                <if expression="opcion = 4">
+                                    <then>
+                                        <assign variable="controlSalida" expression="&quot;N&quot;"/>
+                                        <output expression="&quot;Va a salir de la aplicaci&#243;n&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="opcion = 2">
+                                            <then>
+                                                <call expression="VerTareas(indice,Tareas)"/>
+                                            </then>
+                                            <else>
+                                                <if expression="opcion = 3">
+                                                    <then>
+                                                        <call expression="MarcarCompletada(indice,Tareas)"/>
+                                                    </then>
+                                                    <else/>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="MarcarCompletada" type="None" variable="">
+        <parameters>
+            <parameter name="indice" type="Integer" array="False"/>
+            <parameter name="tareas" type="String" array="True"/>
+        </parameters>
+        <body>
+            <comment text="Declaraci&#243;n variables"/>
+            <declare name="numero" type="Integer" array="False" size=""/>
+            <declare name="texto" type="String" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="continuar" type="String" array="False" size=""/>
+            <comment text="Iniciaci&#243;n variables"/>
+            <assign variable="i" expression="0"/>
+            <assign variable="numero" expression="0"/>
+            <assign variable="continuar" expression="&quot;S&quot;"/>
+            <assign variable="texto" expression="&quot;[COMPLETADA] &quot;"/>
+            <if expression="indice != 0">
+                <then>
+                    <for variable="i" start="0" end="indice - 1" direction="inc" step="1">
+                        <output expression="&quot;El valor de la tarea n&#186; &quot; &amp; i + 1 &amp; &quot; es: &quot; &amp; Tareas[i]" newline="True"/>
+                    </for>
+                    <do expression="(continuar = &quot;s&quot; || continuar = &quot;S&quot;) &amp;&amp; indice != 49">
+                        <output expression="&quot;&#191;Que tarea desea completar?&quot;" newline="True"/>
+                        <input variable="numero"/>
+                        <if expression="numero -1 &lt; indice">
+                            <then>
+                                <assign variable="Tareas[numero - 1]" expression="texto &amp; Tareas[numero - 1]"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;No hay ninguna tarea con ese valor&quot;" newline="True"/>
+                            </else>
+                        </if>
+                        <for variable="i" start="0" end="indice -1" direction="inc" step="1">
+                            <output expression="&quot;El valor de la tarea n&#186; &quot; &amp; i + 1 &amp; &quot; es: &quot; &amp; Tareas[i]" newline="True"/>
+                        </for>
+                        <output expression="&quot;Si quiere completar otra tares marque S en caso contrario cualquier otra tecla&quot;" newline="True"/>
+                        <input variable="continuar"/>
+                    </do>
+                </then>
+                <else>
+                    <output expression="&quot;Todav&#237;a no se ha incluido ninguna tarea&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="NuevaTarea" type="Integer" variable="indice">
+        <parameters>
+            <parameter name="indice" type="Integer" array="False"/>
+            <parameter name="Tareas" type="String" array="True"/>
+        </parameters>
+        <body>
+            <comment text="Declaraci&#243;n de variables"/>
+            <declare name="continuar" type="String" array="False" size=""/>
+            <declare name="tarea" type="String" array="False" size=""/>
+            <comment text="Inicializaci&#243;n de varialbles"/>
+            <assign variable="continuar" expression="&quot;S&quot;"/>
+            <comment text="Incio "/>
+            <do expression="(continuar = &quot;s&quot; || continuar = &quot;S&quot;) &amp;&amp; indice != 49">
+                <output expression="&quot;Introduce una nueva tarea&quot;" newline="True"/>
+                <input variable="tarea"/>
+                <assign variable="Tareas[indice]" expression="tarea"/>
+                <assign variable="indice" expression="indice + 1"/>
+                <output expression="&quot;Si quiere introducir otra tares marque S en caso contrario cualquier otra tecla&quot;" newline="True"/>
+                <input variable="continuar"/>
+            </do>
+        </body>
+    </function>
+    <function name="VerTareas" type="Integer" variable="indice">
+        <parameters>
+            <parameter name="indice" type="Integer" array="False"/>
+            <parameter name="Tareas" type="String" array="True"/>
+        </parameters>
+        <body>
+            <comment text="Declaraci&#242;n de variables"/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="continuar" type="Integer" array="False" size=""/>
+            <comment text="Inicializaci&#243;n de varialbles"/>
+            <assign variable="continuar" expression="0"/>
+            <assign variable="i" expression="0"/>
+            <comment text="Incio "/>
+            <if expression="indice != 0">
+                <then>
+                    <for variable="i" start="0" end="indice -1" direction="inc" step="1">
+                        <output expression="&quot;El valor de la tarea n&#186; &quot; &amp; i + 1 &amp; &quot; es: &quot; &amp; Tareas[i]" newline="True"/>
+                    </for>
+                </then>
+                <else>
+                    <output expression="&quot;Todav&#237;a no se ha incluido ninguna tarea&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

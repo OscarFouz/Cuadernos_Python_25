@@ -1,0 +1,12 @@
+[
+   {
+      "soci": "Biblioteca",
+      "llibre": "Frankenstein",
+      "accio": "compra"
+   },
+   {
+      "soci": "diana",
+      "llibre": "Frankenstein",
+      "accio": "préstec"
+   }
+]
